@@ -4,6 +4,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.6.0
+### fixed
+- fixed cve CVE-2024-38819 spring-webmvc
+
+
+## 0.5.3 
+### Added
+- Added test case for saving a semantic model with a dependent model
+
+## fixed
+- Upgrade ESMF-SAMM SDK version to 2.9.8
+- Upgrade Jena Server to 5.0.0
+- Update common-io version 2.17
+- Updated model validation logic and service implementation according to the new SAMM version 2.9.8
+
+## 0.5.2
+### Added
+## fixed
+- Updated the documentation structure according to Arc42 template
+
+## 0.5.1
+### Added
+## fixed
+- Update Spring Boot to version 3.2.5
+- Update Spring security to version 6.3.4
+
 ## 0.5.0
 ### Added
 ### fixed

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- Copyright (c) 2021,2023 Contributors to the Eclipse Foundation
+ Copyright (c) 2021,2025 Contributors to the Eclipse Foundation
 
  See the NOTICE file(s) distributed with this work for additional
  information regarding copyright ownership.
@@ -25,7 +25,7 @@
 	<parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.4</version> <!-- need to be repeated in properties section for technical purposes -->
+        <version>3.2.5</version> <!-- need to be repeated in properties section for technical purposes -->
         <relativePath/> <!-- lookup parent from repository and not the filesystem -->
     </parent>
 
@@ -65,7 +65,7 @@
 
 		<!-- version properties -->
 		<!-- framework and base stuff -->
-		<spring.boot.version>3.2.4</spring.boot.version>
+		<spring.boot.version>3.2.5</spring.boot.version>
 		<spring-framework.version>6.1.13</spring-framework.version>
 		<spring.feign.version>3.1.3</spring.feign.version>
 		<springdoc.version>1.6.14</springdoc.version>
@@ -88,7 +88,6 @@
 
 		<!-- logging -->
 		<slf4j.version>2.0.7</slf4j.version>
-		<logback.version>1.4.14</logback.version>
 
 		<!-- json, xml, formats, ... -->
 		<jackson.version>2.13.1</jackson.version>
@@ -99,9 +98,10 @@
 		<jaxb-api.version>2.3.1</jaxb-api.version>
 
 		<!-- semantics -->
-      <samm.sdk.version>2.4.2</samm.sdk.version>
-		<jena.version>4.7.0</jena.version>
+        <samm.sdk.version>2.9.8</samm.sdk.version>
+		<jena.version>5.0.0</jena.version>
 		<shacl.version>1.3.1</shacl.version>
+		<apache.http.client.version>4.5.12</apache.http.client.version>
 
 		<!-- persistence -->
 		<mapstruct.version>1.5.3.Final</mapstruct.version>
@@ -111,7 +111,7 @@
 		<junit-jupiter.version>5.9.3</junit-jupiter.version>
 		<junit.version>4.13.2</junit.version>
 		<testcontainer.version>1.17.6</testcontainer.version>
-
+		<spring-security.version>6.3.4</spring-security.version>
 		<!-- build -->
 		<maven.compiler.version>3.8.1</maven.compiler.version>
 		<license-tool-plugin-version>1.1.0</license-tool-plugin-version>
@@ -176,6 +176,10 @@
 						<groupId>org.springframework.boot</groupId>
 						<artifactId>spring-boot-starter-tomcat</artifactId>
 					</exclusion>
+					<exclusion>
+						<groupId>org.springframework</groupId>
+						<artifactId>spring-webmvc</artifactId>
+					</exclusion>
 				</exclusions>
 			</dependency>
 			<!-- Tempory fix for a finding in snakeyaml v1.30, remove once new Spring Boot release contains fix -->
@@ -234,11 +238,6 @@
 				<groupId>org.slf4j</groupId>
 				<artifactId>slf4j-simple</artifactId>
 				<version>${slf4j.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>ch.qos.logback</groupId>
-				<artifactId>logback-classic</artifactId>
-				<version>${logback.version}</version>
 			</dependency>
 
 			<!-- spring -->
@@ -329,27 +328,10 @@
 				<artifactId>esmf-aspect-model-starter</artifactId>
 				<version>${samm.sdk.version}</version>
 			</dependency>
-			<dependency>   
-				<groupId>org.apache.commons</groupId>   
-				<artifactId>commons-text</artifactId>   
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-text</artifactId>
 				<version>1.10.0</version>
-			</dependency>
-			<dependency>
-				<groupId>org.eclipse.esmf</groupId>
-				<artifactId>esmf-aspect-model-aas-generator</artifactId>
-				<version>${samm.sdk.version}</version>
-				<exclusions>
-					<!-- excluded because of CVE https://avd.aquasec.com/nvd/2024/cve-2024-47554/-->
-					<exclusion>
-						<groupId>org.apache.velocity</groupId>
-						<artifactId>velocity-engine-core</artifactId>
-					</exclusion>
-				</exclusions>
-			</dependency>
-			<dependency>
-				<groupId>org.apache.velocity</groupId>
-				<artifactId>velocity-engine-core</artifactId>
-				<version>2.4</version>
 			</dependency>
 			<dependency>
 				<groupId>commons-io</groupId>
@@ -406,13 +388,18 @@
 				<version>${shacl.version}</version>
 			</dependency>
 
+			<dependency>
+				<groupId>org.apache.httpcomponents</groupId>
+				<artifactId>httpclient</artifactId>
+				<version>${apache.http.client.version}</version>
+			</dependency>
 			<!-- Test -->
 			<dependency>
 				<groupId>org.assertj</groupId>
 				<artifactId>assertj-core</artifactId>
 				<version>${assertj.version}</version>
 				<scope>test</scope>
-			</dependency>			
+			</dependency>
 			<dependency>
 				<groupId>org.junit.jupiter</groupId>
 				<artifactId>junit-jupiter</artifactId>
@@ -436,6 +423,11 @@
 				<artifactId>junit-jupiter</artifactId>
 				<version>${testcontainer.version}</version>
 				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-webmvc</artifactId>
+				<version>6.1.14</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
